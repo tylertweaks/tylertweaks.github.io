@@ -1164,7 +1164,7 @@
   }
 
   function besucherSummen(zeilen, tageListe) {
-    var neu = function () { return { besuche: 0, aufrufe: 0, downloads: 0, kauf: 0, testFertig: 0 }; };
+    var neu = function () { return { besuche: 0, aufrufe: 0, downloads: 0, interesse: 0, kauf: 0, testFertig: 0 }; };
     var proTag = {};
     var gesamt = neu();
     tageListe.forEach(function (t) { proTag[t] = neu(); });
@@ -1176,6 +1176,7 @@
       var felder = [];
       if (r.ereignis === 'aufruf') { felder.push('aufrufe'); if (!r.intern) felder.push('besuche'); }
       else if (r.ereignis === 'download')    felder.push('downloads');
+      else if (r.ereignis === 'kauf_interesse') felder.push('interesse');
       else if (r.ereignis === 'kauf_klick')  felder.push('kauf');
       else if (r.ereignis === 'test_fertig') felder.push('testFertig');
       felder.forEach(function (f) { tag[f] += n; gesamt[f] += n; });
@@ -1216,6 +1217,7 @@
       { wert: zahl(g.besuche),     label: 'Besuche' },
       { wert: zahl(g.aufrufe),     label: 'Seitenaufrufe' },
       { wert: zahl(g.downloads),   label: 'Download-Klicks' },
+      { wert: zahl(g.interesse),   label: 'Klicks auf „Jetzt kaufen“' },
       { wert: zahl(g.kauf),        label: 'Klicks auf Kaufen' },
       { wert: zahl(g.testFertig),  label: 'Score-Tests fertig' }
     ];
@@ -1239,15 +1241,15 @@
       var t = s.proTag[tag];
       var datum = new Date(tag + 'T00:00:00Z').toLocaleDateString('de-AT',
         { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
-      var leer = !t.aufrufe && !t.downloads && !t.kauf && !t.testFertig;
+      var leer = !t.aufrufe && !t.downloads && !t.interesse && !t.kauf && !t.testFertig;
       return '<tr' + (leer ? ' class="inaktiv"' : '') + '>' +
         '<td>' + TT.escape(datum) + '</td>' +
         '<td>' + zahl(t.besuche) + '</td><td>' + zahl(t.aufrufe) + '</td>' +
-        '<td>' + zahl(t.downloads) + '</td><td>' + zahl(t.kauf) + '</td><td>' + zahl(t.testFertig) + '</td>' +
+        '<td>' + zahl(t.downloads) + '</td><td>' + zahl(t.interesse) + '</td><td>' + zahl(t.kauf) + '</td><td>' + zahl(t.testFertig) + '</td>' +
       '</tr>';
     });
     tabelle('t-besucher-tage',
-      ['Tag', 'Besuche', 'Seitenaufrufe', 'Download-Klicks', 'Klicks auf Kaufen', 'Score-Tests fertig'],
+      ['Tag', 'Besuche', 'Seitenaufrufe', 'Download-Klicks', '„Jetzt kaufen“', 'Klicks auf Kaufen', 'Score-Tests fertig'],
       tageZeilen, 'Keine Tage im Zeitraum.');
 
     var summe = function (liste) {

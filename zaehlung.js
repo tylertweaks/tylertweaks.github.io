@@ -118,6 +118,9 @@
     // im Kopf zählt nicht: Es ist kein Kaufwunsch.
     else if (a.hasAttribute('data-preis') || a.id === 'app-kaufen' || /^kaufen\.html/i.test(ziel)) art = 'kauf_klick';
     else if (/^score-test\.html/i.test(ziel))                      art = 'test_klick';
+    // "Jetzt kaufen · ab …" oben und in der Handy-Leiste: springt nur zu den
+    // Paketen, ist also noch kein Kauf, aber ein Zeichen für Kaufinteresse.
+    else if (a.getAttribute('data-zaehlen') === 'kauf_interesse')  art = 'kauf_interesse';
 
     if (art) senden(art, 'intern');
   }, true);
